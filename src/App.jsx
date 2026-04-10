@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useKudos } from './hooks/useKudos';
 import ViewTabs from './components/ViewTabs';
 import KudoInput from './components/KudoInput';
@@ -17,6 +17,8 @@ function App() {
     tagFilter, setTagFilter,
   } = useKudos();
 
+  const skyTheme = useMemo(() => Math.floor(Math.random() * 5), []);
+
   function handleTagClick(tag, type) {
     if (type === 'person') {
       setSearchText(tag);
@@ -30,7 +32,7 @@ function App() {
   return (
     <div className="app">
       {/* Golden hour cloud background */}
-      <div className="sky" aria-hidden="true">
+      <div className={`sky sky-theme-${skyTheme}`} aria-hidden="true">
         <div className="sky-gradient" />
         <div className="cloud cloud-1" />
         <div className="cloud cloud-2" />

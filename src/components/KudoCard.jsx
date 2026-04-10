@@ -2,15 +2,15 @@ import { useState } from 'react';
 import TagPill from './TagPill';
 
 const CATEGORY_LABELS = {
-  'win': 'Win',
-  'funny-moment': 'Funny',
-  'sweet-moment': 'Sweet',
-  'proud-moment': 'Proud',
-  'story': 'Story',
-  'quote': 'Quote',
-  'gratitude': 'Grateful',
-  'realization': 'Realization',
-  'milestone': 'Milestone',
+  'win': 'win',
+  'funny-moment': 'funny',
+  'sweet-moment': 'sweet',
+  'proud-moment': 'proud',
+  'story': 'story',
+  'quote': 'quote',
+  'gratitude': 'grateful',
+  'realization': 'realization',
+  'milestone': 'milestone',
 };
 
 function formatCategory(cat) {

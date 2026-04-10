@@ -72,5 +72,5 @@ export function getTagColor(tag, type) {
 }
 
 export function formatTagLabel(tag) {
-  return tag.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return tag.split('-').join(' ');
 }

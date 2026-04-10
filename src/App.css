@@ -12,18 +12,30 @@
   pointer-events: none;
 }
 
-.sky-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    #E8D5E0 0%,
-    #F0D8D0 15%,
-    #F5E0C8 30%,
-    #FBF0E0 50%,
-    #FDF6EE 70%,
-    #FBF8F5 100%
-  );
+/* Golden hour — pink to peach to gold */
+.sky-theme-0 .sky-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #E8D5E0 0%, #F0D8D0 15%, #F5E0C8 30%, #FBF0E0 50%, #FDF6EE 70%, #FBF8F5 100%);
+}
+/* Lavender dusk */
+.sky-theme-1 .sky-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #D8D0E8 0%, #E0D5E8 15%, #E8DDE8 30%, #F0E8F0 50%, #F6F2F6 70%, #FBF8F5 100%);
+}
+/* Soft sage morning */
+.sky-theme-2 .sky-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #D0DDD5 0%, #D8E2DA 15%, #E0E8E0 30%, #ECF0E8 50%, #F4F6F0 70%, #FBF8F5 100%);
+}
+/* Warm blush */
+.sky-theme-3 .sky-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #E8D0D0 0%, #F0D8D5 15%, #F5E0DA 30%, #FBF0EA 50%, #FDF6F0 70%, #FBF8F5 100%);
+}
+/* Cool mist */
+.sky-theme-4 .sky-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #D0D8E8 0%, #D8E0F0 15%, #E0E5F0 30%, #ECF0F5 50%, #F4F6F8 70%, #FBF8F5 100%);
 }
 
 /* Cloud shapes using layered radial gradients */
@@ -230,11 +242,11 @@
 
 .app-counter {
   margin-top: 12px;
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--ink-faint);
-  letter-spacing: 0.08em;
-  opacity: 0.7;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--ink-light);
+  opacity: 0.6;
 }
 
 /* ===== View Tabs ===== */
@@ -249,10 +261,10 @@
   background: none;
   border: none;
   font-family: 'Inter', sans-serif;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--ink-light);
   padding: 6px 2px;
   cursor: pointer;
@@ -485,10 +497,10 @@
 }
 
 .kudo-card-date {
-  font-size: 9px;
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
   color: var(--ink-light);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   opacity: 0.7;
 }
 
@@ -527,16 +539,17 @@
   border: none;
   font-family: 'Inter', sans-serif;
   font-size: 11px;
-  font-weight: 400;
-  color: var(--ink-light);
+  font-weight: 300;
+  color: var(--ink-faint);
   cursor: pointer;
   padding: 0;
-  letter-spacing: 0.03em;
+  opacity: 0.7;
   transition: color 0.2s;
 }
 
 .kudo-tags-toggle:hover {
-  color: var(--accent);
+  color: var(--ink-light);
+  opacity: 1;
 }
 
 .kudo-card-details {
@@ -552,10 +565,9 @@
 }
 
 .kudo-category {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
   color: var(--accent);
   background: var(--accent-soft);
   padding: 3px 10px;
@@ -563,20 +575,15 @@
 }
 
 .kudo-person {
-  font-size: 10px;
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
-  letter-spacing: 0.03em;
   color: var(--ink-mid);
   background: rgba(180, 170, 200, 0.1);
   padding: 3px 10px;
   border-radius: 20px;
   cursor: pointer;
   transition: background 0.2s;
-}
-
-.kudo-person::before {
-  content: '@';
-  opacity: 0.5;
 }
 
 .kudo-person:hover {
@@ -593,9 +600,8 @@
 .tag-pill {
   display: inline-block;
   font-family: 'Inter', sans-serif;
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
+  font-size: 11px;
+  font-weight: 300;
   padding: 4px 12px;
   border-radius: 20px;
   white-space: nowrap;
@@ -694,10 +700,10 @@
 }
 
 .stats-label {
-  font-size: 10px;
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
   color: var(--ink-light);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .stats-superpower {
@@ -894,11 +900,10 @@
 
 .hype-intro {
   font-family: 'Inter', sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.01em;
 }
 
 .hype-text {
