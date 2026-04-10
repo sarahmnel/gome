@@ -234,7 +234,7 @@
 
 .app-subtitle {
   font-size: 13px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink-light);
   letter-spacing: 0.1em;
   text-transform: lowercase;
@@ -242,9 +242,9 @@
 
 .app-counter {
   margin-top: 12px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 12px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink-light);
   opacity: 0.6;
 }
@@ -260,9 +260,9 @@
 .view-tab {
   background: none;
   border: none;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 13px;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.02em;
   text-transform: none;
   color: var(--ink-light);
@@ -332,9 +332,9 @@
   width: 100%;
   border: none;
   outline: none;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 15px;
-  font-weight: 300;
+  font-weight: 400;
   font-style: normal;
   color: var(--ink);
   background: transparent;
@@ -366,7 +366,7 @@
   border: none;
   border-radius: 24px;
   padding: 10px 26px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.06em;
@@ -413,9 +413,9 @@
   padding: 12px 18px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 13px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
   background: var(--bg-card);
   backdrop-filter: blur(12px);
@@ -443,7 +443,7 @@
 
 .filter-label {
   color: var(--ink-light);
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .filter-clear {
@@ -498,8 +498,8 @@
 
 .kudo-card-date {
   font-size: 11px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 300;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
   color: var(--ink-light);
   opacity: 0.7;
 }
@@ -526,9 +526,9 @@
 .kudo-delete-btn:hover { color: var(--blush); }
 
 .kudo-card-text {
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 13.5px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
   color: var(--ink);
   margin-bottom: 10px;
@@ -537,9 +537,9 @@
 .kudo-tags-toggle {
   background: none;
   border: none;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 11px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink-faint);
   cursor: pointer;
   padding: 0;
@@ -566,7 +566,7 @@
 
 .kudo-category {
   font-size: 11px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 400;
   color: var(--accent);
   background: var(--accent-soft);
@@ -576,7 +576,7 @@
 
 .kudo-person {
   font-size: 11px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 400;
   color: var(--ink-mid);
   background: rgba(180, 170, 200, 0.1);
@@ -599,9 +599,9 @@
 /* ===== Tag Pills ===== */
 .tag-pill {
   display: inline-block;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 11px;
-  font-weight: 300;
+  font-weight: 400;
   padding: 4px 12px;
   border-radius: 20px;
   white-space: nowrap;
@@ -621,7 +621,7 @@
   font-size: 11px;
   color: var(--ink-faint);
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   animation: shimmer 2.5s ease-in-out infinite;
 }
 
@@ -648,7 +648,7 @@
 }
 
 .empty-state-title {
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 20px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -658,7 +658,7 @@
 
 .empty-state-text {
   font-size: 13px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink-light);
   max-width: 260px;
   margin: 0 auto;
@@ -701,8 +701,8 @@
 
 .stats-label {
   font-size: 11px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 300;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
   color: var(--ink-light);
 }
 
@@ -751,7 +751,7 @@
 
 .stats-bar-label {
   font-size: 12px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink-mid);
   width: 130px;
   flex-shrink: 0;
@@ -853,7 +853,7 @@
 
 .hype-subtitle {
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink-light);
   margin-bottom: 22px;
 }
@@ -864,7 +864,7 @@
   border: 1px solid var(--border);
   border-radius: 24px;
   padding: 10px 30px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.08em;
@@ -899,7 +899,7 @@
 }
 
 .hype-intro {
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 12px;
   font-weight: 400;
   color: var(--accent);
@@ -907,9 +907,9 @@
 }
 
 .hype-text {
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 18px;
-  font-weight: 300;
+  font-weight: 400;
   font-style: normal;
   line-height: 1.65;
   color: var(--ink);
