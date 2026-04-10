@@ -347,11 +347,69 @@
   font-style: normal;
 }
 
+/* Photo preview in input */
+.photo-preview {
+  margin-top: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.photo-preview-img {
+  max-height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.photo-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.photo-file-input {
+  display: none;
+}
+
+.photo-add-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  color: var(--ink-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+.photo-add-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .kudo-input-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 18px;
+}
+
+.kudo-input-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .kudo-input-hint {
@@ -525,6 +583,14 @@
 .kudo-fav-btn--active { color: var(--cloud-gold); }
 .kudo-delete-btn:hover { color: var(--blush); }
 
+.kudo-card-photo {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
 .kudo-card-text {
   font-family: 'DM Sans', sans-serif;
   font-size: 13.5px;
@@ -641,10 +707,10 @@
   padding: 64px 20px;
 }
 
-.empty-state-emoji {
-  font-size: 32px;
+.empty-state-icon {
+  color: var(--ink-faint);
   margin-bottom: 18px;
-  opacity: 0.6;
+  opacity: 0.4;
 }
 
 .empty-state-title {

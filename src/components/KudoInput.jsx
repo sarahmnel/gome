@@ -20,7 +20,10 @@ const PLACEHOLDERS = [
 
 export default function KudoInput({ onSubmit, saving }) {
   const [text, setText] = useState('');
+  const [photo, setPhoto] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState(null);
   const textareaRef = useRef(null);
+  const fileInputRef = useRef(null);
   const placeholder = useMemo(() => PLACEHOLDERS[Math.floor(Math.random() * PLACEHOLDERS.length)], []);
 
   // Auto-resize textarea
@@ -32,10 +35,26 @@ export default function KudoInput({ onSubmit, saving }) {
     }
   }, [text]);
 
+  function handlePhotoSelect(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    setPhoto(file);
+    const reader = new FileReader();
+    reader.onload = (ev) => setPhotoPreview(ev.target.result);
+    reader.readAsDataURL(file);
+  }
+
+  function removePhoto() {
+    setPhoto(null);
+    setPhotoPreview(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  }
+
   async function handleSubmit() {
     if (!text.trim() || saving) return;
-    await onSubmit(text);
+    await onSubmit(text, photo);
     setText('');
+    removePhoto();
   }
 
   function handleKeyDown(e) {
@@ -57,16 +76,42 @@ export default function KudoInput({ onSubmit, saving }) {
         rows={2}
         disabled={saving}
       />
+
+      {photoPreview && (
+        <div className="photo-preview">
+          <img src={photoPreview} alt="Preview" className="photo-preview-img" />
+          <button className="photo-remove" onClick={removePhoto}>remove</button>
+        </div>
+      )}
+
       <div className="kudo-input-footer">
-        <span className="kudo-input-hint">
-          {saving ? 'Saving this moment...' : 'Cmd+Enter to save'}
-        </span>
+        <div className="kudo-input-left">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            onChange={handlePhotoSelect}
+            className="photo-file-input"
+          />
+          <button
+            className="photo-add-btn"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={saving}
+            title="Add photo"
+          >
+            +
+          </button>
+          <span className="kudo-input-hint">
+            {saving ? 'Saving this moment...' : 'Cmd+Enter to save'}
+          </span>
+        </div>
         <button
           className="kudo-submit-btn"
           onClick={handleSubmit}
           disabled={!text.trim() || saving}
         >
-          {saving ? 'Saving this...' : 'Keep this'}
+          {saving ? 'Saving...' : 'Keep this'}
         </button>
       </div>
     </div>

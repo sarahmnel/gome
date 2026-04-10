@@ -59,6 +59,9 @@ export default function KudoCard({ kudo, onToggleFavorite, onDelete, onTagClick 
           </button>
         </div>
       </div>
+      {kudo.photoUrl && (
+        <img src={kudo.photoUrl} alt="" className="kudo-card-photo" />
+      )}
       <p className="kudo-card-text">{kudo.text}</p>
       {hasTags && (
         <button className="kudo-tags-toggle" onClick={() => setShowTags(!showTags)}>

@@ -1,0 +1,18 @@
+{
+  "name": "Gome",
+  "short_name": "Gome",
+  "description": "where the good stuff lives",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF8F5",
+  "theme_color": "#9882B8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

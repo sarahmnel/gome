@@ -5,7 +5,7 @@ export default function StatsPanel({ stats, onTagClick }) {
   if (stats.total === 0) {
     return (
       <div className="empty-state">
-        <p className="empty-state-emoji">&#128202;</p>
+        <svg className="empty-state-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
         <h3 className="empty-state-title">No stats yet</h3>
         <p className="empty-state-text">
           Start saving moments and patterns will emerge here.
