@@ -1,5 +1,21 @@
 import TagPill from './TagPill';
 
+const CATEGORY_LABELS = {
+  'win': 'Win',
+  'funny-moment': 'Funny',
+  'sweet-moment': 'Sweet',
+  'proud-moment': 'Proud',
+  'story': 'Story',
+  'quote': 'Quote',
+  'gratitude': 'Grateful',
+  'realization': 'Realization',
+  'milestone': 'Milestone',
+};
+
+function formatCategory(cat) {
+  return CATEGORY_LABELS[cat] || cat;
+}
+
 function formatDate(dateStr) {
   const now = new Date();
   const d = new Date(dateStr);
@@ -40,6 +56,18 @@ export default function KudoCard({ kudo, onToggleFavorite, onDelete, onTagClick 
         </div>
       </div>
       <p className="kudo-card-text">{kudo.text}</p>
+      {(kudo.category || kudo.people?.length > 0) && (
+        <div className="kudo-card-meta">
+          {kudo.category && kudo.category !== 'moment' && (
+            <span className="kudo-category">{formatCategory(kudo.category)}</span>
+          )}
+          {kudo.people?.map(p => (
+            <span key={p} className="kudo-person" onClick={() => onTagClick(p, 'person')}>
+              {p}
+            </span>
+          ))}
+        </div>
+      )}
       <div className="kudo-card-tags">
         {!kudo.aiTagged && (
           <span className="kudo-tagging-shimmer">tagging...</span>

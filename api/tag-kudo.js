@@ -60,8 +60,12 @@ ${FEELING_TAGS.join(', ')}
 
 You may add ONE new tag per category if nothing fits (lowercase, kebab-case).
 
+CATEGORY (pick exactly one): win, funny-moment, sweet-moment, proud-moment, story, quote, gratitude, realization, milestone
+
+PEOPLE: Extract any names of people mentioned (first names only). Empty array if none.
+
 Return ONLY valid JSON, no markdown:
-{"skillTags": ["tag1", "tag2"], "feelingTags": ["tag1"]}
+{"skillTags": ["tag1", "tag2"], "feelingTags": ["tag1"], "category": "win", "people": ["Triston"]}
 
 The win:
 ${text}`,

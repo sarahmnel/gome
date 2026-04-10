@@ -19,6 +19,7 @@ export function useKudos() {
     let skillTags = [];
     let feelingTags = [];
     let aiTagged = false;
+    let data = null;
 
     try {
       const res = await fetch('/api/tag-kudo', {
@@ -27,7 +28,7 @@ export function useKudos() {
         body: JSON.stringify({ text }),
       });
       if (res.ok) {
-        const data = await res.json();
+        data = await res.json();
         skillTags = data.skillTags || [];
         feelingTags = data.feelingTags || [];
         aiTagged = true;
@@ -42,6 +43,8 @@ export function useKudos() {
       createdAt: new Date().toISOString(),
       skillTags,
       feelingTags,
+      category: data?.category || 'moment',
+      people: data?.people || [],
       aiTagged,
       favorite: false,
     };
@@ -66,7 +69,11 @@ export function useKudos() {
     let filtered = allKudos;
     if (searchText) {
       const q = searchText.toLowerCase();
-      filtered = filtered.filter(k => k.text.toLowerCase().includes(q));
+      filtered = filtered.filter(k =>
+        k.text.toLowerCase().includes(q) ||
+        (k.people || []).some(p => p.toLowerCase().includes(q)) ||
+        (k.category || '').toLowerCase().includes(q)
+      );
     }
     if (tagFilter) {
       filtered = filtered.filter(k => {

@@ -18,7 +18,12 @@ function App() {
   } = useKudos();
 
   function handleTagClick(tag, type) {
-    setTagFilter({ tag, type });
+    if (type === 'person') {
+      setSearchText(tag);
+      setTagFilter(null);
+    } else {
+      setTagFilter({ tag, type });
+    }
     setActiveView('journal');
   }
 
@@ -38,7 +43,7 @@ function App() {
 
       <div className="app-content">
         <header className="app-header">
-          <h1 className="app-title">Gome</h1>
+          <h1 className="app-title">Gome<span className="sparkle" aria-hidden="true"></span></h1>
           <p className="app-subtitle">where the good stuff lives</p>
           {allKudos.length > 0 && (
             <p className="app-counter">{allKudos.length} moment{allKudos.length !== 1 ? 's' : ''} saved</p>
