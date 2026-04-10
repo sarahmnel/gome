@@ -36,34 +36,36 @@ export const FEELING_TAGS = [
   'belonging', 'trust', 'appreciation', 'fulfillment', 'purpose',
 ];
 
-// Skill tags — cool misty tones
+// Skill tags — soft dreamy tones matching the sky gradients
+const skillColors = [
+  { bg: '#E8E0F0', text: '#7A6A9A' },  // lavender mist
+  { bg: '#E0E8F0', text: '#6A7A9A' },  // cool mist
+  { bg: '#E0ECE8', text: '#6A8A7A' },  // sage mist
+  { bg: '#E8E0E8', text: '#8A6A8A' },  // purple mist
+  { bg: '#E0E5F0', text: '#6A75A0' },  // sky mist
+];
+
 export const SKILL_TAG_COLORS = {};
-const skillColorCycle = [
-  { bg: 'var(--sky-light)', text: 'var(--sky)' },
-  { bg: 'var(--lavender-light)', text: 'var(--lavender)' },
-  { bg: 'var(--sage-light)', text: 'var(--sage)' },
-  { bg: 'var(--mist-light)', text: 'var(--mist)' },
-  { bg: 'var(--cloud-purple-light)', text: 'var(--cloud-purple)' },
-];
 SKILL_TAGS.forEach((tag, i) => {
-  SKILL_TAG_COLORS[tag] = skillColorCycle[i % skillColorCycle.length];
+  SKILL_TAG_COLORS[tag] = skillColors[i % skillColors.length];
 });
 
-// Feeling tags — warm golden/rose tones
-export const FEELING_TAG_COLORS = {};
-const feelingColorCycle = [
-  { bg: 'var(--rose-light)', text: 'var(--rose)' },
-  { bg: 'var(--honey-light)', text: 'var(--honey)' },
-  { bg: 'var(--peach-light)', text: 'var(--peach)' },
-  { bg: 'var(--cloud-gold-light)', text: 'var(--cloud-gold)' },
-  { bg: 'var(--cloud-pink-light)', text: 'var(--cloud-pink)' },
+// Feeling tags — warm golden/rose tones matching the sky gradients
+const feelingColors = [
+  { bg: '#F0E0E0', text: '#A07070' },  // blush
+  { bg: '#F0E8DC', text: '#A08868' },  // honey
+  { bg: '#F0E0E8', text: '#A07088' },  // rose
+  { bg: '#F0ECDC', text: '#9A8A60' },  // gold
+  { bg: '#F0E4E0', text: '#A07868' },  // peach
 ];
+
+export const FEELING_TAG_COLORS = {};
 FEELING_TAGS.forEach((tag, i) => {
-  FEELING_TAG_COLORS[tag] = feelingColorCycle[i % feelingColorCycle.length];
+  FEELING_TAG_COLORS[tag] = feelingColors[i % feelingColors.length];
 });
 
-export const DEFAULT_SKILL_COLOR = { bg: 'var(--mist-light)', text: 'var(--mist)' };
-export const DEFAULT_FEELING_COLOR = { bg: 'var(--blush-light)', text: 'var(--blush)' };
+export const DEFAULT_SKILL_COLOR = { bg: '#E4E0EC', text: '#7A7090' };
+export const DEFAULT_FEELING_COLOR = { bg: '#F0E4E0', text: '#A07868' };
 
 export function getTagColor(tag, type) {
   if (type === 'skill') return SKILL_TAG_COLORS[tag] || DEFAULT_SKILL_COLOR;

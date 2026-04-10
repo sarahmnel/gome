@@ -1,8 +1,8 @@
 export default function ViewTabs({ activeView, setActiveView }) {
   const tabs = [
-    { key: 'journal', label: 'Journal' },
-    { key: 'stats', label: 'Stats' },
-    { key: 'hype', label: 'Hype Me' },
+    { key: 'journal', label: 'journal' },
+    { key: 'stats', label: 'stats' },
+    { key: 'hype', label: 'hype me' },
   ];
 
   return (

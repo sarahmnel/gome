@@ -47,9 +47,9 @@ export default function HypeView({ allKudos }) {
     return (
       <div className="empty-state">
         <svg className="empty-state-icon" width="28" height="28" viewBox="0 0 28 28"><circle cx="18" cy="6" r="4" fill="currentColor" opacity="0.5"/><circle cx="8" cy="14" r="2.5" fill="currentColor" opacity="0.35"/><circle cx="22" cy="22" r="1.8" fill="currentColor" opacity="0.25"/></svg>
-        <h3 className="empty-state-title">Nothing here yet</h3>
+        <h3 className="empty-state-title">nothing here yet</h3>
         <p className="empty-state-text">
-          Save your first moment and come back here when you need a smile.
+          save your first moment and come back here when you need a smile.
         </p>
       </div>
     );
@@ -58,10 +58,10 @@ export default function HypeView({ allKudos }) {
   return (
     <div className="hype-view">
       <div className="hype-header">
-        <h2 className="hype-title">The good stuff</h2>
-        <p className="hype-subtitle">You saved these for a reason.</p>
+        <h2 className="hype-title">the good stuff</h2>
+        <p className="hype-subtitle">you saved these for a reason.</p>
         <button className="hype-refresh" onClick={() => setRefreshKey(k => k + 1)}>
-          Show me more
+          show me more
         </button>
       </div>
       <div className="hype-cards">

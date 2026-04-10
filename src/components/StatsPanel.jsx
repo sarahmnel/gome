@@ -6,9 +6,9 @@ export default function StatsPanel({ stats, onTagClick }) {
     return (
       <div className="empty-state">
         <svg className="empty-state-icon" width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="8" r="4" fill="currentColor" opacity="0.5"/><circle cx="22" cy="16" r="2.5" fill="currentColor" opacity="0.35"/><circle cx="8" cy="20" r="1.8" fill="currentColor" opacity="0.25"/></svg>
-        <h3 className="empty-state-title">No stats yet</h3>
+        <h3 className="empty-state-title">no stats yet</h3>
         <p className="empty-state-text">
-          Start saving moments and patterns will emerge here.
+          start saving moments and patterns will emerge here.
         </p>
       </div>
     );
@@ -24,15 +24,15 @@ export default function StatsPanel({ stats, onTagClick }) {
       <div className="stats-summary">
         <div className="stats-number-card">
           <span className="stats-big-number">{stats.total}</span>
-          <span className="stats-label">Total moments</span>
+          <span className="stats-label">total moments</span>
         </div>
         <div className="stats-number-card">
           <span className="stats-big-number">{stats.favorites}</span>
-          <span className="stats-label">Favorites</span>
+          <span className="stats-label">favorites</span>
         </div>
         {stats.superpower && (
           <div className="stats-number-card stats-superpower">
-            <span className="stats-label">Your superpower</span>
+            <span className="stats-label">your superpower</span>
             <span className="stats-superpower-tag">
               <TagPill tag={stats.superpower} type="skill" onClick={() => onTagClick(stats.superpower, 'skill')} />
             </span>
@@ -43,7 +43,7 @@ export default function StatsPanel({ stats, onTagClick }) {
       {/* Skill themes */}
       {stats.topSkills.length > 0 && (
         <div className="stats-section">
-          <h3 className="stats-section-title">Top skill themes</h3>
+          <h3 className="stats-section-title">top skill themes</h3>
           <div className="stats-bars">
             {stats.topSkills.map(([tag, count]) => (
               <div key={tag} className="stats-bar-row" onClick={() => onTagClick(tag, 'skill')}>
@@ -64,7 +64,7 @@ export default function StatsPanel({ stats, onTagClick }) {
       {/* Feeling themes */}
       {stats.topFeelings.length > 0 && (
         <div className="stats-section">
-          <h3 className="stats-section-title">Top feeling themes</h3>
+          <h3 className="stats-section-title">top feeling themes</h3>
           <div className="stats-bars">
             {stats.topFeelings.map(([tag, count]) => (
               <div key={tag} className="stats-bar-row" onClick={() => onTagClick(tag, 'feeling')}>
@@ -84,7 +84,7 @@ export default function StatsPanel({ stats, onTagClick }) {
 
       {/* Monthly activity */}
       <div className="stats-section">
-        <h3 className="stats-section-title">Monthly wins</h3>
+        <h3 className="stats-section-title">monthly moments</h3>
         <div className="stats-monthly">
           {Object.entries(stats.monthlyCounts).map(([month, count]) => (
             <div key={month} className="stats-month-col">
