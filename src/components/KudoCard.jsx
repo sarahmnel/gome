@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import TagPill from './TagPill';
 
 const CATEGORY_LABELS = {
@@ -34,6 +35,9 @@ function formatDate(dateStr) {
 }
 
 export default function KudoCard({ kudo, onToggleFavorite, onDelete, onTagClick }) {
+  const [showTags, setShowTags] = useState(false);
+  const hasTags = kudo.skillTags.length > 0 || kudo.feelingTags.length > 0;
+
   return (
     <div className={`kudo-card ${kudo.favorite ? 'kudo-card--fav' : ''}`}>
       <div className="kudo-card-header">
@@ -56,29 +60,35 @@ export default function KudoCard({ kudo, onToggleFavorite, onDelete, onTagClick 
         </div>
       </div>
       <p className="kudo-card-text">{kudo.text}</p>
-      {(kudo.category || kudo.people?.length > 0) && (
-        <div className="kudo-card-meta">
-          {kudo.category && kudo.category !== 'moment' && (
-            <span className="kudo-category">{formatCategory(kudo.category)}</span>
+      {hasTags && (
+        <button className="kudo-tags-toggle" onClick={() => setShowTags(!showTags)}>
+          {showTags ? 'Hide tags' : 'View tags'}
+        </button>
+      )}
+      {showTags && (
+        <div className="kudo-card-details">
+          {(kudo.category || kudo.people?.length > 0) && (
+            <div className="kudo-card-meta">
+              {kudo.category && kudo.category !== 'moment' && (
+                <span className="kudo-category">{formatCategory(kudo.category)}</span>
+              )}
+              {kudo.people?.map(p => (
+                <span key={p} className="kudo-person" onClick={() => onTagClick(p, 'person')}>
+                  {p}
+                </span>
+              ))}
+            </div>
           )}
-          {kudo.people?.map(p => (
-            <span key={p} className="kudo-person" onClick={() => onTagClick(p, 'person')}>
-              {p}
-            </span>
-          ))}
+          <div className="kudo-card-tags">
+            {kudo.skillTags.map(t => (
+              <TagPill key={t} tag={t} type="skill" onClick={() => onTagClick(t, 'skill')} />
+            ))}
+            {kudo.feelingTags.map(t => (
+              <TagPill key={t} tag={t} type="feeling" onClick={() => onTagClick(t, 'feeling')} />
+            ))}
+          </div>
         </div>
       )}
-      <div className="kudo-card-tags">
-        {!kudo.aiTagged && (
-          <span className="kudo-tagging-shimmer">tagging...</span>
-        )}
-        {kudo.skillTags.map(t => (
-          <TagPill key={t} tag={t} type="skill" onClick={() => onTagClick(t, 'skill')} />
-        ))}
-        {kudo.feelingTags.map(t => (
-          <TagPill key={t} tag={t} type="feeling" onClick={() => onTagClick(t, 'feeling')} />
-        ))}
-      </div>
     </div>
   );
 }
