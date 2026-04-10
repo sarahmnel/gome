@@ -46,7 +46,7 @@ export default function HypeView({ allKudos }) {
   if (allKudos.length === 0) {
     return (
       <div className="empty-state">
-        <svg className="empty-state-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <svg className="empty-state-icon" width="28" height="28" viewBox="0 0 28 28"><circle cx="18" cy="6" r="4" fill="currentColor" opacity="0.5"/><circle cx="8" cy="14" r="2.5" fill="currentColor" opacity="0.35"/><circle cx="22" cy="22" r="1.8" fill="currentColor" opacity="0.25"/></svg>
         <h3 className="empty-state-title">Nothing here yet</h3>
         <p className="empty-state-text">
           Save your first moment and come back here when you need a smile.
