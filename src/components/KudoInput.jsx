@@ -1,21 +1,21 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 
 const PLACEHOLDERS = [
-  'What made you smile today?',
-  'Something good happened. What was it?',
   'What moment do you want to bottle up?',
   'Drop a win, a laugh, a moment — anything good.',
   'Future you will want to remember this.',
   'What don\'t you want to forget?',
   'Okay but what went weirdly well today?',
-  'What tiny thing made your whole day better?',
-  'What happened today that you don\'t want to lose?',
   'Anything make you laugh today? Write it down.',
-  'Quick — what\'s the best thing that happened?',
-  'What would you tell your best friend about today?',
+  'Quick — best thing that happened. Go.',
   'Someone said something great. What was it?',
   'Capture it before you forget.',
   'What\'s the thing you keep replaying in your head?',
+  'You did something today. Don\'t let it slide.',
+  'Write it down or it didn\'t happen.',
+  'Nobody\'s gonna remember this for you.',
+  'That thing you just did? Yeah. Log it.',
+  'Be your own hype woman for 30 seconds.',
 ];
 
 export default function KudoInput({ onSubmit, saving }) {
