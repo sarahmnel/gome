@@ -24,7 +24,7 @@ export default function StatsPanel({ stats, onTagClick }) {
       <div className="stats-summary">
         <div className="stats-number-card">
           <span className="stats-big-number">{stats.total}</span>
-          <span className="stats-label">Total wins</span>
+          <span className="stats-label">Total moments</span>
         </div>
         <div className="stats-number-card">
           <span className="stats-big-number">{stats.favorites}</span>
