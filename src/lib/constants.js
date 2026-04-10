@@ -17,6 +17,10 @@ export const SKILL_TAGS = [
   // Growth
   'creativity', 'adaptability', 'persistence', 'learning-agility',
   'resilience-under-pressure', 'grace-under-fire',
+  // Life & personal
+  'parenting-win', 'quality-time', 'self-care', 'humor',
+  'kindness', 'patience', 'vulnerability', 'presence',
+  'adventure', 'spontaneity', 'connection', 'boundary-setting',
 ];
 
 export const FEELING_TAGS = [

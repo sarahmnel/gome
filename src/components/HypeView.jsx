@@ -2,13 +2,14 @@ import { useState, useMemo } from 'react';
 import TagPill from './TagPill';
 
 const HYPE_INTROS = [
-  'Remember when you...',
-  'You absolutely crushed it:',
-  'This was all you:',
+  'Remember this?',
   'Don\'t forget this one:',
-  'You made this happen:',
-  'Look what you did:',
-  'Proof you\'re a badass:',
+  'This made you happy:',
+  'You kept this for a reason:',
+  'Look what happened:',
+  'This one\'s a keeper:',
+  'Yeah, this was a good one:',
+  'Glad you wrote this down:',
 ];
 
 function pickRandom(arr) {
@@ -46,9 +47,9 @@ export default function HypeView({ allKudos }) {
     return (
       <div className="empty-state">
         <p className="empty-state-emoji">&#128170;</p>
-        <h3 className="empty-state-title">Nothing to hype yet</h3>
+        <h3 className="empty-state-title">Nothing here yet</h3>
         <p className="empty-state-text">
-          Add your first win and come back here when you need a boost.
+          Save your first moment and come back here when you need a smile.
         </p>
       </div>
     );
@@ -57,8 +58,8 @@ export default function HypeView({ allKudos }) {
   return (
     <div className="hype-view">
       <div className="hype-header">
-        <h2 className="hype-title">You're doing amazing</h2>
-        <p className="hype-subtitle">Here's proof.</p>
+        <h2 className="hype-title">The good stuff</h2>
+        <p className="hype-subtitle">You saved these for a reason.</p>
         <button className="hype-refresh" onClick={() => setRefreshKey(k => k + 1)}>
           Show me more
         </button>

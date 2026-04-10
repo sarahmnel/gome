@@ -39,7 +39,10 @@ function App() {
       <div className="app-content">
         <header className="app-header">
           <h1 className="app-title">Gome</h1>
-          <p className="app-subtitle">a little place for your wins</p>
+          <p className="app-subtitle">where the good stuff lives</p>
+          {allKudos.length > 0 && (
+            <p className="app-counter">{allKudos.length} moment{allKudos.length !== 1 ? 's' : ''} saved</p>
+          )}
         </header>
 
         <ViewTabs activeView={activeView} setActiveView={setActiveView} />

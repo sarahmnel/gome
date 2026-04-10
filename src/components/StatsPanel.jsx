@@ -8,7 +8,7 @@ export default function StatsPanel({ stats, onTagClick }) {
         <p className="empty-state-emoji">&#128202;</p>
         <h3 className="empty-state-title">No stats yet</h3>
         <p className="empty-state-text">
-          Add some wins and your strengths will start to emerge here.
+          Start saving moments and patterns will emerge here.
         </p>
       </div>
     );

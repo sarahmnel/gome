@@ -5,9 +5,9 @@ export default function KudoList({ kudos, onToggleFavorite, onDelete, onTagClick
     return (
       <div className="empty-state">
         <p className="empty-state-emoji">&#127775;</p>
-        <h3 className="empty-state-title">No wins yet</h3>
+        <h3 className="empty-state-title">Nothing here yet</h3>
         <p className="empty-state-text">
-          Type your first kudo above. Big or small — if it felt good, write it down.
+          A win, a funny moment, a thing that made your day — drop it above.
         </p>
       </div>
     );

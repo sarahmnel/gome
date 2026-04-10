@@ -6,7 +6,7 @@ export default function FilterBar({ searchText, setSearchText, tagFilter, setTag
       <input
         className="filter-search"
         type="text"
-        placeholder="Search your wins..."
+        placeholder="Search your moments..."
         value={searchText}
         onChange={e => setSearchText(e.target.value)}
       />

@@ -52,6 +52,9 @@ export default defineConfig(() => {
                 'pipeline-management', 'market-knowledge', 'talent-assessment',
                 'creativity', 'adaptability', 'persistence', 'learning-agility',
                 'resilience-under-pressure', 'grace-under-fire',
+                'parenting-win', 'quality-time', 'self-care', 'humor',
+                'kindness', 'patience', 'vulnerability', 'presence',
+                'adventure', 'spontaneity', 'connection', 'boundary-setting',
               ];
               const FEELING_TAGS = [
                 'confidence', 'empowerment', 'determination', 'courage', 'badass',
@@ -61,9 +64,9 @@ export default defineConfig(() => {
                 'belonging', 'trust', 'appreciation', 'fulfillment', 'purpose',
               ];
 
-              const prompt = `You are tagging a personal win/accomplishment for a journal app.
+              const prompt = `You are tagging a personal moment for a journal app called Gome. Entries can be professional wins, personal joys, funny moments, sweet things someone said, or anything the person wants to remember. Tag accordingly — not everything is a work achievement.
 
-SKILL tags (pick 2-5 that genuinely apply):
+THEME tags (pick 2-5 that genuinely apply — skip any that feel forced):
 ${SKILL_TAGS.join(', ')}
 
 FEELING tags (pick 1-3 that the person was likely feeling):
