@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  /* Golden hour palette */
+  --bg: #FBF8F5;
+  --bg-warm: #FFF9F2;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --bg-card-solid: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.55);
+
+  --ink: #2D2836;
+  --ink-mid: #6B6478;
+  --ink-light: #A9A2B6;
+  --ink-faint: #D0CBDA;
+
+  --border: rgba(180, 170, 200, 0.2);
+  --border-hover: rgba(180, 170, 200, 0.35);
+
+  /* Cloud tones */
+  --cloud-pink: #E8B4C8;
+  --cloud-pink-light: #FDF2F6;
+  --cloud-purple: #C4A8D8;
+  --cloud-purple-light: #F5EFF9;
+  --cloud-gold: #D4B896;
+  --cloud-gold-light: #FDF6EE;
+  --cloud-white: #F0E8F0;
+
+  /* Accent tones — dreamy */
+  --lavender: #8B7AAE;
+  --lavender-light: #F2EFF8;
+  --lavender-glow: rgba(139, 122, 174, 0.08);
+  --sage: #7A9E8A;
+  --sage-light: #EEF5F1;
+  --sky: #7A9AB8;
+  --sky-light: #EDF2F8;
+  --rose: #B88A98;
+  --rose-light: #F9F0F3;
+  --mist: #8E9AAE;
+  --mist-light: #F0F2F6;
+  --honey: #B8A070;
+  --honey-light: #F9F4EA;
+  --blush: #C89898;
+  --blush-light: #FBF2F2;
+  --peach: #D4A088;
+  --peach-light: #FBF2EE;
+
+  /* Action accent */
+  --accent: #9882B8;
+  --accent-hover: #8672A8;
+  --accent-soft: rgba(152, 130, 184, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}

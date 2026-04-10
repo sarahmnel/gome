@@ -1,0 +1,79 @@
+import { useState } from 'react';
+import { useKudos } from './hooks/useKudos';
+import ViewTabs from './components/ViewTabs';
+import KudoInput from './components/KudoInput';
+import FilterBar from './components/FilterBar';
+import KudoList from './components/KudoList';
+import StatsPanel from './components/StatsPanel';
+import HypeView from './components/HypeView';
+import './App.css';
+
+function App() {
+  const [activeView, setActiveView] = useState('journal');
+  const {
+    kudos, allKudos, stats, saving,
+    addKudo, toggleFavorite, deleteKudo,
+    searchText, setSearchText,
+    tagFilter, setTagFilter,
+  } = useKudos();
+
+  function handleTagClick(tag, type) {
+    setTagFilter({ tag, type });
+    setActiveView('journal');
+  }
+
+  return (
+    <div className="app">
+      {/* Golden hour cloud background */}
+      <div className="sky" aria-hidden="true">
+        <div className="sky-gradient" />
+        <div className="cloud cloud-1" />
+        <div className="cloud cloud-2" />
+        <div className="cloud cloud-3" />
+        <div className="cloud cloud-4" />
+        <div className="cloud cloud-5" />
+        <div className="cloud cloud-6" />
+        <div className="cloud cloud-7" />
+      </div>
+
+      <div className="app-content">
+        <header className="app-header">
+          <h1 className="app-title">Gome</h1>
+          <p className="app-subtitle">a little place for your wins</p>
+        </header>
+
+        <ViewTabs activeView={activeView} setActiveView={setActiveView} />
+
+        <main className="app-main">
+          {activeView === 'journal' && (
+            <>
+              <KudoInput onSubmit={addKudo} saving={saving} />
+              <FilterBar
+                searchText={searchText}
+                setSearchText={setSearchText}
+                tagFilter={tagFilter}
+                setTagFilter={setTagFilter}
+              />
+              <KudoList
+                kudos={kudos}
+                onToggleFavorite={toggleFavorite}
+                onDelete={deleteKudo}
+                onTagClick={handleTagClick}
+              />
+            </>
+          )}
+
+          {activeView === 'stats' && (
+            <StatsPanel stats={stats} onTagClick={handleTagClick} />
+          )}
+
+          {activeView === 'hype' && (
+            <HypeView allKudos={allKudos} />
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default App;

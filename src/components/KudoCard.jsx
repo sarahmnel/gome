@@ -1,0 +1,56 @@
+import TagPill from './TagPill';
+
+function formatDate(dateStr) {
+  const now = new Date();
+  const d = new Date(dateStr);
+  const diffMs = now - d;
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 60) return 'just now';
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  // Show date for anything older
+  const sameYear = d.getFullYear() === now.getFullYear();
+  return d.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    ...(sameYear ? {} : { year: 'numeric' }),
+  });
+}
+
+export default function KudoCard({ kudo, onToggleFavorite, onDelete, onTagClick }) {
+  return (
+    <div className={`kudo-card ${kudo.favorite ? 'kudo-card--fav' : ''}`}>
+      <div className="kudo-card-header">
+        <span className="kudo-card-date">{formatDate(kudo.createdAt)}</span>
+        <div className="kudo-card-actions">
+          <button
+            className={`kudo-fav-btn ${kudo.favorite ? 'kudo-fav-btn--active' : ''}`}
+            onClick={() => onToggleFavorite(kudo.id)}
+            title={kudo.favorite ? 'Unfavorite' : 'Favorite'}
+          >
+            {kudo.favorite ? '\u2605' : '\u2606'}
+          </button>
+          <button
+            className="kudo-delete-btn"
+            onClick={() => onDelete(kudo.id)}
+            title="Delete"
+          >
+            {'\u00d7'}
+          </button>
+        </div>
+      </div>
+      <p className="kudo-card-text">{kudo.text}</p>
+      <div className="kudo-card-tags">
+        {!kudo.aiTagged && (
+          <span className="kudo-tagging-shimmer">tagging...</span>
+        )}
+        {kudo.skillTags.map(t => (
+          <TagPill key={t} tag={t} type="skill" onClick={() => onTagClick(t, 'skill')} />
+        ))}
+        {kudo.feelingTags.map(t => (
+          <TagPill key={t} tag={t} type="feeling" onClick={() => onTagClick(t, 'feeling')} />
+        ))}
+      </div>
+    </div>
+  );
+}
